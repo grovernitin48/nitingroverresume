@@ -1,6 +1,6 @@
 # Nitin Grover — portfolio
 
-A lightweight, responsive portfolio for Nitin Grover, built with HTML, CSS, and JavaScript. The project visuals are conceptual illustrations rather than product screenshots.
+A lightweight, responsive portfolio for Nitin Grover, built with HTML, CSS, and JavaScript. It uses system fonts and CSS illustrations without external assets. The project visuals are conceptual illustrations rather than product screenshots.
 
 ## Run locally
 
