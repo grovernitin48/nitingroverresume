@@ -151,3 +151,25 @@ if (globe) {
   }).observe(globe);
   measure();
 }
+
+const copyEmailButton = document.querySelector('[data-copy-email]');
+const copyStatus = document.querySelector('.copy-status');
+
+if (copyEmailButton && copyStatus) {
+  let resetTimer = null;
+  copyEmailButton.addEventListener('click', async () => {
+    const email = copyEmailButton.dataset.copyEmail;
+    try {
+      await navigator.clipboard.writeText(email);
+      copyEmailButton.textContent = 'Copied ✓';
+      copyStatus.textContent = `${email} copied to your clipboard.`;
+    } catch {
+      copyStatus.textContent = `Copy unavailable — email me at ${email}.`;
+    }
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      copyEmailButton.textContent = 'Copy email';
+      copyStatus.textContent = '';
+    }, 3000);
+  });
+}
