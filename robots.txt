@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://grovernitin48.github.io/nitingroverresume/sitemap.xml

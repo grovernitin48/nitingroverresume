@@ -1,0 +1,10 @@
+{
+  "name": "nitingroverresume",
+  "version": "1.0.0",
+  "description": "Personal portfolio of Nitin Grover",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "resume:pdf": "google-chrome --headless=new --no-pdf-header-footer --print-to-pdf=resume.pdf http://localhost:8000/"
+  },
+  "private": true
+}
