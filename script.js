@@ -16,6 +16,77 @@ seatButtons.forEach((button) => {
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+const siteHeader = document.querySelector('.site-header');
+const readingProgress = siteHeader.querySelector('.reading-progress');
+const sectionLinks = [...siteHeader.querySelectorAll('nav a')].map((link) => ({
+  link,
+  section: document.getElementById(link.hash.slice(1)),
+}));
+let scrollFrame = null;
+let currentLink = null;
+
+const updateNavigation = () => {
+  scrollFrame = null;
+  const marker = siteHeader.getBoundingClientRect().bottom + 56;
+  let activeLink = null;
+  sectionLinks.forEach(({ link, section }) => {
+    if (section.getBoundingClientRect().top <= marker) activeLink = link;
+  });
+  if (activeLink !== currentLink) {
+    currentLink?.removeAttribute('aria-current');
+    activeLink?.setAttribute('aria-current', 'location');
+    currentLink = activeLink;
+  }
+  const scrollDistance = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollDistance > 0 ? Math.max(0, Math.min(1, window.scrollY / scrollDistance)) : 0;
+  readingProgress.style.setProperty('--progress', progress);
+};
+
+const scheduleNavigationUpdate = () => {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateNavigation);
+};
+window.addEventListener('scroll', scheduleNavigationUpdate, { passive: true });
+window.addEventListener('resize', scheduleNavigationUpdate);
+new ResizeObserver(scheduleNavigationUpdate).observe(document.querySelector('main'));
+updateNavigation();
+
+if (!prefersReducedMotion) {
+  const reveal = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      reveal.unobserve(target);
+      target.animate(
+        [{ opacity: 0.65, translate: '0 14px' }, { opacity: 1, translate: '0 0' }],
+        { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' },
+      );
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.hero-copy, .section-heading, .strength, .project-info, .timeline-item, .about-heading, .skills-copy')
+    .forEach((section) => reveal.observe(section));
+}
+
+const workFilters = document.querySelector('.work-filters');
+const filterStatus = document.querySelector('.filter-status');
+const projects = [...document.querySelectorAll('[data-industry]')];
+
+if (workFilters && filterStatus && projects.length) {
+  const buttons = [...workFilters.querySelectorAll('[data-filter]')];
+  workFilters.hidden = false;
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      projects.forEach((project) => {
+        project.hidden = filter !== 'all' && project.dataset.industry !== filter;
+      });
+      const count = projects.filter((project) => !project.hidden).length;
+      filterStatus.textContent = `Showing ${count} ${count === 1 ? 'project' : 'projects'}.`;
+      scheduleNavigationUpdate();
+    });
+  });
+}
+
 const addTilt = (surface, target, { baseX = 0, baseY = 0, range = 12, glare = false }) => {
   let frame = null;
   surface.addEventListener('pointermove', (event) => {
