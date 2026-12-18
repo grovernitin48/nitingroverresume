@@ -6,14 +6,15 @@ A lightweight, responsive portfolio for Nitin Grover, built with HTML, CSS, and 
 
 - **Hero** — an "open to roles" availability badge, a one-click résumé download, and an interactive 3D seat-selection scene that tilts with the pointer.
 - **Key strengths** — six recruiter-friendly 3D tilt cards summarising impact (Micro Frontends, AI, performance, quality, web + mobile, leadership).
-- **Selected work** — 3D tilt cards with layered depth for IBS Software, Victoria's Secret, and Datafoundry AI.
+- **Selected work** — illustrated 3D tilt cards with industry filters and keyboard-accessible case studies for IBS Software, Victoria's Secret, and Datafoundry AI.
+- **Navigation** — sticky section links highlight the current section and show reading progress.
 - **Experience** — every role, date, and achievement from the resume.
 - **Skills** — the complete skills list, grouped by category, alongside a draggable 3D skills globe.
 - **Profile** — summary, education (Chitkara University, BE (CS), GPA 8.16), and contact details.
 - **Contact** — email, copy-to-clipboard, phone, GitHub, and résumé download, alongside a rotating 3D cube.
 - **Recruiter-ready extras** — a downloadable ATS-friendly `resume.pdf`, a print stylesheet that turns the page into a clean two-page résumé, Open Graph/Twitter preview cards (`og-image.png`), schema.org `Person` structured data, `sitemap.xml`, `robots.txt`, and a custom `404.html`.
 
-Pointer-driven tilt is enabled only on devices with a fine pointer, and all animations are disabled when the visitor prefers reduced motion.
+Pointer-driven tilt is enabled only on devices with a fine pointer. Scroll reveals, decorative animations, and automatic globe rotation are disabled when the visitor prefers reduced motion; the globe remains draggable.
 
 ## Run locally
 
